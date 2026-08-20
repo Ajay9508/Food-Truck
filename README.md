@@ -1,4 +1,4 @@
-# Food-Truck
+# FoodCar
 
 FoodCar is a responsive food ordering website built with HTML, CSS, and vanilla JavaScript. Users can browse meals, filter the menu by category, add items to a shopping cart, apply a coupon, and complete a demo checkout flow.
 

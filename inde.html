@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodCar</title>
+    <link rel="icon" href="./asset/icons8-pizza-delivery-48.png" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <a href="#" class="logo">
+        <span class="logo-icon">🍔</span>
+        <span>Food<strong>Car.</strong></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#coupon">Coupon</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons">
+
+        <button class="cart-btn" onclick="openCart()">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="profile-btn">
+            👤
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-left">
+
+        <div class="food-pattern">
+            <span>🍕</span>
+            <span>🍔</span>
+            <span>🍟</span>
+            <span>🥤</span>
+            <span>🌮</span>
+        </div>
+
+        <div class="badge">
+            👋 Hii Foodie!
+        </div>
+
+        <h1>
+            Your Favorite
+            <br>
+            <span>Food</span> Delivered
+            <br>
+            Fast & <span>Fresh</span>
+        </h1>
+
+        <div class="hero-subtitle">
+            Street flavors that keep you coming back.
+        </div>
+
+        <p class="hero-description">
+            Experience the best culinary delights from the comfort
+            of your home. Order now and enjoy delicious meals
+            delivered straight to your door.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="btn btn-primary"
+                    onclick="document.getElementById('menu').scrollIntoView()">
+                🍴 Order Menu
+            </button>
+
+            <button class="btn btn-secondary"
+                    onclick="document.getElementById('coupon').scrollIntoView()">
+                ▶ Explore Offers
+            </button>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong>🚚 30 Min</strong>
+                <small>Fast Delivery</small>
+            </div>
+
+            <div class="stat">
+                <strong>⭐ 4.8</strong>
+                <small>Average Rating</small>
+            </div>
+
+            <div class="stat">
+                <strong>🍽️ 200+</strong>
+                <small>Delicious Dishes</small>
+            </div>
+
+            <div class="stat">
+                <strong>😊 10K+</strong>
+                <small>Happy Customers</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-right">
+
+        <!-- Replace this image URL with your generated woman image -->
+        <img
+            class="hero-person"
+            src="./asset/chef1.png"
+            alt="Food lover"
+        >
+
+        <div class="offer">
+            🏷️ <strong>UPTO <b>40%</b> OFF</strong>
+            <br>
+            <small>On your first order</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section id="menu">
+
+    <div class="section-title">
+
+        <h2>Our <span>Popular Menu</span></h2>
+
+        <p>
+            Freshly prepared meals made with love.
+        </p>
+
+    </div>
+
+
+    <div class="categories">
+
+        <button class="category-btn active"
+                onclick="filterFood('all', this)">
+            All
+        </button>
+
+        <button class="category-btn"
+                onclick="filterFood('burger', this)">
+            🍔 Burgers
+        </button>
+
+        <button class="category-btn"
+                onclick="filterFood('pizza', this)">
+            🍕 Pizza
+        </button>
+
+        <button class="category-btn"
+                onclick="filterFood('indian', this)">
+            🍛 Indian
+        </button>
+
+        <button class="category-btn"
+                onclick="filterFood('dessert', this)">
+            🍰 Dessert
+        </button>
+
+        <button class="category-btn"
+                onclick="filterFood('drink', this)">
+            🥤 Drinks
+        </button>
+
+    </div>
+
+
+    <div class="menu-grid" id="menuGrid">
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="section-title">
+
+        <h2>Why Choose <span>FoodCar?</span></h2>
+
+        <p>
+            Everything you need for a great food experience.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Hot and fresh food delivered within 30 minutes.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🍽️</div>
+            <h3>Best Quality</h3>
+            <p>Fresh ingredients and carefully prepared meals.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🏷️</div>
+            <h3>Best Offers</h3>
+            <p>Save more with our exclusive coupons and offers.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Payment</h3>
+            <p>Your payment information is always protected.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COUPON ================= -->
+
+<section class="coupon-section" id="coupon">
+
+    <h2>Get 40% OFF Your First Order!</h2>
+
+    <p>
+        Enter coupon code and start saving today.
+    </p>
+
+    <div class="coupon-box">
+
+        <input
+            type="text"
+            id="couponInput"
+            placeholder="Enter coupon code"
+        >
+
+        <button onclick="applyCoupon()">
+            Apply
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ORDER ================= -->
+
+<section id="order">
+
+    <div class="section-title">
+
+        <h2>Ready to <span>Order?</span></h2>
+
+        <p>
+            Select your favorite food and add it to your cart.
+        </p>
+
+        <br>
+
+        <button class="btn btn-primary"
+                onclick="openCart()">
+            🛒 View My Cart
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <h2>Get In <span style="color:#ed1c24">Touch</span></h2>
+
+            <p>
+                Have a question, suggestion or feedback?
+                We'd love to hear from you.
+            </p>
+
+            <div class="contact-details">
+
+                <div>📍 mouryalok patna, India</div>
+
+                <div>📞 +91 98658 12345</div>
+
+                <div>📧 support@foodcar.com</div>
+
+                <div>🕐 Mon - Sun: 10:00 AM - 11:00 PM</div>
+
+            </div>
+
+        </div>
+
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+
+            <input
+                type="text"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Your Email"
+                required
+            >
+
+            <input
+                type="text"
+                placeholder="Subject"
+                required
+            >
+
+            <textarea
+                placeholder="Your Message"
+                required
+            ></textarea>
+
+            <button class="btn btn-primary">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="logo">
+                🍔 <span>Food<strong>Car.</strong></span>
+            </div>
+
+            <br>
+
+            <p>
+                Delicious food delivered fast and fresh
+                directly to your doorstep.
+            </p>
+        </div>
+
+
+        <div>
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#coupon">Coupon</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+
+        <div>
+            <h3>Food</h3>
+
+            <a href="#menu">Burgers</a>
+            <a href="#menu">Pizza</a>
+            <a href="#menu">Indian</a>
+            <a href="#menu">Desserts</a>
+        </div>
+
+
+        <div>
+            <h3>Follow Us</h3>
+
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+            <a href="#">YouTube</a>
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+        © 2024 FoodCar. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+<!-- ================= CART ================= -->
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+        <h2>🛒 Your Cart</h2>
+
+        <button onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+
+    <div class="cart-items" id="cartItems">
+
+        <p style="text-align:center;color:#777">
+            Your cart is empty.
+        </p>
+
+    </div>
+
+
+    <div class="cart-footer">
+
+        <div class="cart-total">
+
+            <span>Total</span>
+
+            <span>
+                ₹<span id="cartTotal">0</span>
+            </span>
+
+        </div>
+
+        <button
+            class="checkout-btn"
+            onclick="checkout()"
+        >
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CHECKOUT MODAL ================= -->
+
+<div class="modal" id="checkoutModal">
+
+    <div class="modal-content">
+
+        <button
+            class="modal-close"
+            onclick="closeCheckout()"
+        >
+            ×
+        </button>
+
+        <h2>Complete Your Order</h2>
+
+        <form onsubmit="placeOrder(event)">
+
+            <input
+                type="text"
+                placeholder="Full Name"
+                required
+            >
+
+            <input
+                type="tel"
+                placeholder="Phone Number"
+                required
+            >
+
+            <input
+                type="text"
+                placeholder="Delivery Address"
+                required
+            >
+
+            <select required>
+
+                <option value="">
+                    Select Payment Method
+                </option>
+
+                <option>Cash on Delivery</option>
+                <option>UPI</option>
+                <option>Credit / Debit Card</option>
+
+            </select>
+
+            <button class="btn btn-primary"
+                    style="width:100%">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
